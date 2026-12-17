@@ -62,7 +62,9 @@ responsibilities include:
 - Coordinating results and returning a consolidated response.
 
 Microsoft Agent Framework is the agent orchestration technology
-identified for this project. ### 2. Cost Management Agent
+identified for this project.
+
+### 2. Cost Management Agent
 
 The Cost Management Agent supports Azure cost intelligence
 and optimization scenarios, such as:
