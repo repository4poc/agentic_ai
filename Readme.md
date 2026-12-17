@@ -4,8 +4,7 @@ A .NET-based multi-agent AI platform that brings together specialized
 agents, MCP (Model Context Protocol) endpoints, and Azure services
 behind a centralized orchestration layer.
 
-> **Repository:** [repository4poc/all-in-all --
-> ai_agents](https://github.com/repository4poc/all-in-all/tree/main/ai_agents)
+> **Repository:** [repository4poc/agentic_ai](https://github.com/repository4poc/agentic_ai)
 
 ## Overview
 
@@ -49,16 +48,12 @@ flowchart TB
 ```
 
 The diagram is a conceptual view based on the project description.
-Confirm the actual service boundaries, request flow, and deployed
-topology against the source before treating it as an implementation
-diagram.
-
 ## Main components
 
 ### 1. .NET orchestrator
 
 The orchestrator is the entry point for coordinating agent work. Its
-intended responsibilities include:
+responsibilities include:
 
 - Receiving a user request.
 - Determining which agent or capability is relevant.
@@ -67,13 +62,9 @@ intended responsibilities include:
 - Coordinating results and returning a consolidated response.
 
 Microsoft Agent Framework is the agent orchestration technology
-identified for this project. The exact orchestration pattern, model
-provider, conversation state strategy, and hand-off implementation
-should be documented alongside the corresponding source code.
+identified for this project. ### 2. Cost Management Agent
 
-### 2. Cost Management Agent
-
-The Cost Management Agent is intended to support Azure cost intelligence
+The Cost Management Agent supports Azure cost intelligence
 and optimization scenarios, such as:
 
 - Exploring cloud expenditure and cost trends.
@@ -102,7 +93,7 @@ unless an explicitly approved remediation workflow is implemented.
 
 ### 4. Document Manager Agent
 
-The Document Manager Agent is intended to work with document storage,
+The Document Manager Agent works with document storage,
 metadata, indexing, and retrieval.
 
 The Azure services identified for this workflow are:
@@ -151,29 +142,23 @@ Object storage Azure Storage Accounts
 Data lake Azure Data Lake Storage Gen2
 Search Azure AI Search
 
-The table lists technologies identified in the project description; it
-is not a verified dependency inventory. Check project files and
+Check project files and
 deployment manifests for exact versions and additional components.
 
 ## Repository layout
 
-The linked repository path is `ai_agents/`. The directory and file
-layout has not been independently verified here. A useful structure to
-document in this section after inspecting the repository is:
-
-```text
-ai_agents/
-├── <orchestrator-project>/
-├── <cost-management-agent>/
-├── <aks-debugger-agent>/
-├── <document-manager-agent>/
-├── <mcp-server-projects>/
-├── <shared-libraries>/
-├── <configuration-and-deployment>/
-└── README.md
-```
-
-Replace the placeholders with the actual directory and project names.
+- `AksMonitoring.McpServer/`
+- `CostManagement.McpServer/`
+- `DevUIApp/`
+- `DocumentManager.Api/`
+- `DocumentManager.WorkFlows/`
+- `MeetingAnalyser.Api/`
+- `Orchestrator.Api/`
+- `ProposalReviewer.Api/`
+- `agents-workflow/`
+- `console-app/`
+- `testconsoleapp/`
+- `Readme.md`
 
 ## Getting started
 
@@ -193,8 +178,8 @@ installing tools. The expected prerequisites may include:
 ### Clone the repository
 
 ```bash
-git clone https://github.com/repository4poc/all-in-all.git
-cd all-in-all/ai_agents
+git clone https://github.com/repository4poc/agentic_ai.git
+cd agentic_ai
 ```
 
 ### Configure settings
@@ -214,7 +199,7 @@ connection strings.
 
 ### Restore, build, and run
 
-The exact solution and project names have not been verified. From the
+From the
 relevant solution or project directory, the usual .NET workflow is:
 
 ```bash
@@ -265,9 +250,3 @@ specialized agent domains. Potential future extensions include:
 These are extension ideas, not claims that the features are already
 implemented.
 
-## Contributing
-
-Contributions should include a clear description of the change, relevant
-configuration updates, and tests for new or modified agent and MCP
-behavior. Avoid including secrets, tenant-specific identifiers, or
-sensitive operational data in commits and issue reports.
